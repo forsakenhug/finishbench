@@ -112,8 +112,7 @@ def template():
     return base
 
 
-def lines_for(cmd, out, flavor):
-    width = 78
+def lines_for(cmd, out, flavor, width):
     command = textwrap.wrap(cmd, width=width, break_long_words=False, break_on_hyphens=False)
     lines = [
         ("$ " + line if i == 0 else "  " + line, "#e6edf9", i < len(command) - 1)
@@ -147,10 +146,11 @@ def frame(base, index, title, subtitle, label, calls, accent, code=None):
         d.rounded_rectangle((1228, 273, 1344, 308), radius=10, fill="#262f44", outline=accent, width=1)
         d.text((1286, 292), f"EXIT {code}", fill=accent, font=face["tag"], anchor="mm")
     y = 350
+    width = min(78, int(1220 / face["mono"].getlength("M")) - 4)
     for i, (result, result_color) in enumerate(calls):
         if i:
             y += 10
-        for text, color, continuation in lines_for(*result, result_color):
+        for text, color, continuation in lines_for(*result, result_color, width):
             text += " \\" if continuation else ""
             if d.textlength(text, font=face["mono"]) > 1220 or y > 674:
                 raise RuntimeError("Terminal text would overflow the canvas: " + text)
