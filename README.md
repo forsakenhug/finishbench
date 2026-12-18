@@ -11,7 +11,7 @@ Claimcheck is the quickest way into Finishbench: an evidence-first workflow for 
 In a project checkout with Node.js and npm, install just the skill for Codex:
 
 ```sh
-npx --yes skills@1.11.0 add forsakenhug/finishbench --skill claimcheck -a codex --copy -y
+npx --yes skills@1.11.0 add forsakenhug/finishbench --project --skill claimcheck -a codex --copy -y
 ```
 
 Open a new Codex session in that checkout and ask:
@@ -19,6 +19,10 @@ Open a new Codex session in that checkout and ask:
 > Use $claimcheck. What can we legitimately claim from the evidence on this PR, and what still needs checking?
 
 This installs only the skill instructions for the current project, not the Python CLI or any hooks. The Python CLI is optional and runs locally from a clone of this repository. The installer and isolated copy were checked on Windows; a fresh agent session was not part of that check.
+
+**Using Claude Code, Antigravity, Cursor, Gemini CLI, Copilot, or something else?** See the [18-client install matrix](INSTALL.md), or [try Claimcheck in a browser chat](examples/claimcheck-in-any-chat.md) without installing anything.
+
+**Try the real checks offline:** clone this repository and run `python -m finishbench demo`. No ledger setup and no third-party Python dependencies. It rejects a stale result and a simulated one, then accepts the receipt from the correct fixture run.
 
 **Trying it on a real PR?** [Join the five-user pilot](https://github.com/forsakenhug/finishbench/issues/2). Tell us what it caught or what slowed you down. Don't share private code or logs.
 

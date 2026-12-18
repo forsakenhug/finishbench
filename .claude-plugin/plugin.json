@@ -1,0 +1,10 @@
+{
+  "name": "finishbench",
+  "version": "0.2.0",
+  "description": "Local agent skills for scoped changes and evidence-first software delivery.",
+  "author": {
+    "name": "forsakenhug"
+  },
+  "homepage": "https://github.com/forsakenhug/finishbench",
+  "repository": "https://github.com/forsakenhug/finishbench"
+}

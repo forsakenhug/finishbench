@@ -1,4 +1,4 @@
-"""Command line interface: python -m finishbench --ledger PATH COMMAND."""
+"""Finishbench CLI: run demo, or use --ledger PATH COMMAND for real work."""
 import argparse
 import os
 import sys
@@ -11,9 +11,13 @@ def parser():
         prog="python -m finishbench",
         description="Keep an explicit task contract and check the eligibility of self-reported evidence.",
         epilog="Exit 0: applied/eligible. Exit 1: claim not supported. Exit 2: invalid state, arguments or I/O.")
-    p.add_argument("--ledger", required=True, metavar="PATH", help="one local JSON file; parent must exist")
+    p.add_argument("--ledger", metavar="PATH", help="local JSON file; required except for demo")
     commands = p.add_subparsers(dest="cmd", required=True)
 
+    commands.add_parser(
+        "demo", help="try a disposable walkthrough without any setup",
+        description="See stale and simulated evidence refused, then a matching observation accepted. "
+                    "Uses temporary files only and does not take a ledger argument.")
     start = commands.add_parser("start", help="create one contract; never overwrite an existing ledger")
     start.add_argument("--goal", required=True, help="one change or decision to deliver")
     start.add_argument("--scope", required=True, help="allowed target and action, not a blanket permission")
@@ -115,9 +119,19 @@ def dispatch(a):
 
 
 def main(argv=None):
-    args = parser().parse_args(argv)
+    p = parser()
+    args = p.parse_args(argv)
+    if args.cmd == "demo":
+        if args.ledger is not None:
+            p.error("demo does not accept --ledger; it uses a disposable ledger")
+    elif args.ledger is None:
+        p.error("--ledger PATH is required for " + args.cmd)
     try:
-        dispatch(args)
+        if args.cmd == "demo":
+            from ._demo import run_demo
+            run_demo(main)
+        else:
+            dispatch(args)
     except L.Refused as exc:
         print("Not eligible: " + str(exc), file=sys.stderr)
         return 1
