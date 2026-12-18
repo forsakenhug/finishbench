@@ -1,8 +1,28 @@
 # Finishbench
 
-**Make the call. Prove the result. Keep the character.**
+**A green test on the wrong build isn't proof.**
 
-Finishbench is a local workflow for software agents that need to finish the right work and know what their evidence proves. It doesn't require every request to pass through the same pipeline. A typo can stay a two-minute fix. A release or production change gets an explicit boundary.
+Claimcheck is the quickest way into Finishbench: an evidence-first workflow for coding agents. This ~30-second demo replays real CLI output from a disposable example. The old check passed, but Finishbench rejects it for the new build. Only a matching receipt is eligible.
+
+![Claimcheck demo: stale passing result rejected; current result accepted](assets/claimcheck-demo.gif)
+
+## Try Claimcheck in two minutes
+
+In a project checkout with Node.js and npm, install just the skill for Codex:
+
+```sh
+npx --yes skills@1.11.0 add forsakenhug/finishbench --skill claimcheck -a codex --copy -y
+```
+
+Open a new Codex session in that checkout and ask:
+
+> Use $claimcheck. What can we legitimately claim from the evidence on this PR, and what still needs checking?
+
+This installs only the skill instructions for the current project, not the Python CLI or any hooks. The Python CLI is optional and runs locally from a clone of this repository. The installer and isolated copy were checked on Windows; a fresh agent session was not part of that check.
+
+**Trying it on a real PR?** [Join the five-user pilot](https://github.com/forsakenhug/finishbench/issues/2). Tell us what it caught or what slowed you down. Don't share private code or logs.
+
+Finishbench doesn't require every request to pass through the same pipeline. A typo can stay a two-minute fix. A release or production change gets an explicit boundary.
 
 ## Three things to pin
 
