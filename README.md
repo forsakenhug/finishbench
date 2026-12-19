@@ -68,13 +68,16 @@ The example's `actual` label means the named path was exercised for the declared
 | Locate | [Station ID](skills/station-id/SKILL.md) | Which checkout or process am I really touching? |
 | Coordinate | [Work Weave](skills/work-weave/SKILL.md) | Which lanes can safely run in parallel? |
 | Reproduce | [Signal Bench](skills/signal-bench/SKILL.md) | Did the test fail for the intended reason? |
+| Diagnose software | [Fault Compass](skills/fault-compass/SKILL.md) | Where does correct behavior first turn wrong? |
 | Polish | [Seamkeeper](skills/seamkeeper/SKILL.md) | What can improve without changing the identity? |
 | Resume | [Threadlift](skills/threadlift/SKILL.md) | What actually finished before the interruption? |
 | Review | [Patch Window](skills/patch-window/SKILL.md) | Does the complete diff satisfy the contract? |
+| Diagnose skills | [Skill Lens](skills/skill-lens/SKILL.md) | Did files, client discovery, or behavior fail? |
+| Finish branch | [Branch Harbor](skills/branch-harbor/SKILL.md) | What is safe to keep, propose, hand off or merge? |
 | Verify | [Claimcheck](skills/claimcheck/SKILL.md) | Does this receipt support this exact claim? |
 | Release | [Release Fence](skills/release-fence/SKILL.md) | Which delivery boundary has really been reached? |
 | Evaluate | [Method Trial](skills/method-trial/SKILL.md) | Did the workflow improve the outcome at an acceptable cost? |
 
 To use a skill in Codex, copy its directory into your personal Codex skills directory (`$CODEX_HOME/skills` or `~/.codex/skills` when unset), then open a fresh session and invoke it by name. Start with `$finishbench`. The others work independently and don't install hooks or run commands on load.
 
-See [research](RESEARCH.md) for the public reports behind the design, and [evaluation](EVALUATION.md) for tested behavior and limits. Finishbench is independently written and does not claim to be faster or more reliable than another framework without a matched, measured comparison.
+See the [workflow coverage map](docs/SUPERPOWERS-COVERAGE.md) and [contribution guide](CONTRIBUTING.md). See [research](RESEARCH.md) for the public reports behind the design, and [evaluation](EVALUATION.md) for tested behavior and limits. Finishbench is independently written and does not claim to be faster or more reliable than another framework without a matched, measured comparison.

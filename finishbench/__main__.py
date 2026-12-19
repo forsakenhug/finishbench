@@ -2,6 +2,7 @@
 import argparse
 import os
 import sys
+from pathlib import Path
 
 from . import ledger as L
 
@@ -11,13 +12,16 @@ def parser():
         prog="python -m finishbench",
         description="Keep an explicit task contract and check the eligibility of self-reported evidence.",
         epilog="Exit 0: applied/eligible. Exit 1: claim not supported. Exit 2: invalid state, arguments or I/O.")
-    p.add_argument("--ledger", metavar="PATH", help="local JSON file; required except for demo")
+    p.add_argument("--ledger", metavar="PATH", help="local JSON file; required except for demo and doctor")
     commands = p.add_subparsers(dest="cmd", required=True)
 
     commands.add_parser(
         "demo", help="try a disposable walkthrough without any setup",
         description="See stale and simulated evidence refused, then a matching observation accepted. "
                     "Uses temporary files only and does not take a ledger argument.")
+    doctor = commands.add_parser("doctor", help="compare Skill files at one explicit install root")
+    doctor.add_argument("--skills-root", type=Path, required=True)
+    doctor.add_argument("--skill", action="append", required=True, help="repeat for each skill to check")
     start = commands.add_parser("start", help="create one contract; never overwrite an existing ledger")
     start.add_argument("--goal", required=True, help="one change or decision to deliver")
     start.add_argument("--scope", required=True, help="allowed target and action, not a blanket permission")
@@ -121,15 +125,22 @@ def dispatch(a):
 def main(argv=None):
     p = parser()
     args = p.parse_args(argv)
-    if args.cmd == "demo":
+    if args.cmd in ("demo", "doctor"):
         if args.ledger is not None:
-            p.error("demo does not accept --ledger; it uses a disposable ledger")
+            p.error(args.cmd + " does not accept --ledger")
     elif args.ledger is None:
         p.error("--ledger PATH is required for " + args.cmd)
     try:
         if args.cmd == "demo":
             from ._demo import run_demo
             run_demo(main)
+        elif args.cmd == "doctor":
+            from .doctor import inspect_skills
+            results = inspect_skills(args.skills_root, args.skill)
+            for name, result in results.items():
+                print(f"{name}: {result}")
+            print("File check only; client discovery and activation not tested.")
+            return 0 if all(result == "matching" for result in results.values()) else 1
         else:
             dispatch(args)
     except L.Refused as exc:

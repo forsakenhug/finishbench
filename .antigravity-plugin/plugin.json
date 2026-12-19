@@ -1,0 +1,14 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "finishbench",
+  "displayName": "Finishbench",
+  "version": "0.3.0",
+  "description": "Evidence-first engineering skills that keep small fixes small and verify the artifact being delivered.",
+  "author": {
+    "name": "forsakenhug"
+  },
+  "suggestedPrompts": [
+    "Use Finishbench to choose the smallest reliable workflow for this change.",
+    "Use Claimcheck to evaluate evidence for this build."
+  ]
+}

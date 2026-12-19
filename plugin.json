@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finishbench",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Local agent skills for scoped changes and evidence-first software delivery.",
   "homepage": "https://github.com/forsakenhug/finishbench",
   "repository": "https://github.com/forsakenhug/finishbench"

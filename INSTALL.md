@@ -25,11 +25,29 @@ To install the whole catalog, change `--skill finishbench claimcheck` to `--skil
 
 These 18 IDs were accepted together in a fresh Windows project for **Finishbench and Claimcheck**. Shared destinations account for fewer physical copies. The installed content was compared with the repository. **Codex independently discovered both project copies** in its local diagnostic, without a model run. **Claude Code validated the local plugin manifest** in strict mode. Neither fact proves every editor version loads or invokes the skills; the other rows verify installer routing and files, not host invocation.
 
+In the 0.3.0 checkout we repeated the install with all 16 skills for Codex, Claude Code, Antigravity, and Gemini CLI. The doctor matched both physical destination copies, Codex discovered the three added skills without a model call, and the Claude Code manifest passed strict validation. This was not a native Gemini or Antigravity activation test.
+
 For other supported clients, use the [installer's agent catalog](https://github.com/vercel-labs/skills/blob/v1.11.0/docs/agents.md) and confirm the resulting files and client discovery. Project scope is the default recommendation here: global paths and IDE variants differ. Keep the installer's lockfile when your team needs reproducible skill versions. Pass `--no-telemetry` if you want to turn off installation telemetry for that invocation.
 
 ## Local plugin packages
 
 The repository has [portable Agent Plugins metadata](https://developers.openai.com/plugins/build/plugins), an OpenAI compatibility manifest at `.codex-plugin/plugin.json`, and a [Claude Code manifest](https://code.claude.com/docs/en/plugins/manifest-reference) at `.claude-plugin/plugin.json`. They point at the existing skills, not copies. They do not imply a listing in any plugin directory. Use the project install above for the verified Codex route. For a local Claude Code plugin preview, from this repository use `claude --plugin-dir .`; for a non-interactive manifest check, use `claude plugin validate --strict .`.
+
+### Antigravity and Gemini CLI native packages
+
+From a clone, `agy plugin validate .` checks the Antigravity package when that CLI is available. Install the native plugin with `agy plugin install https://github.com/forsakenhug/finishbench`. The [native manifest](https://antigravity.google/docs/build-plugins/) uses the default skill directory without hooks or MCP.
+
+Gemini CLI can use the repository as a [skills-only extension](https://geminicli.com/docs/extensions/reference/): `gemini extensions install https://github.com/forsakenhug/finishbench`. Restart the client and check `/skills list`. Use the client's documented update and uninstall tools for native packages, and avoid installing the same skill twice in the same project. These two native paths are declared and covered by repository package tests; live activation in either client has not been verified.
+
+### Diagnose, then reinstall only if needed
+
+Run from a Finishbench clone, with a path to the exact installed skill directory:
+
+```text
+python -B -m finishbench doctor --skills-root /path/to/project/.agents/skills --skill finishbench --skill claimcheck
+```
+
+It reads only the named Skill files, compares them against this checkout, and reports matching, missing, different, or invalid. It does not invoke a client, collect logs, write files, or make a network request. Different may be intentional for an older revision or local edit. Match the checkout to the version you intended to install. The [Skill Lens](skills/skill-lens/SKILL.md) flow checks discovery and a fresh session separately.
 
 Superpowers uses several client-specific bootstraps and adapters; its [porting guide](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/docs/porting-to-a-new-harness.md) explains why those vary between clients. Finishbench keeps startup explicit: no automatic loading is needed to try one skill or the offline demo.
 
