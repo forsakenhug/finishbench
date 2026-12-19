@@ -46,7 +46,7 @@ Gemini CLI can use the repository as a [skills-only extension](https://geminicli
 | Cursor | `.cursor-plugin/plugin.json` | Use the tested portable route above first. The native manifest is provided, not published in the Cursor marketplace. |
 | Devin CLI | `.devin-plugin/plugin.json` | `devin plugins install forsakenhug/finishbench`. |
 | Kimi Code | `.kimi-plugin/plugin.json` | Use Kimi's direct repository install if supported by your installed version; otherwise use the portable installer. |
-| Muse | `.muse-plugin/plugin.json` | From a clone, `muse plugins install ./`. The manifest explicitly lists the same 16 skills; it does not request any hooks. |
+| Muse | `.muse-plugin/plugin.json` | From a clone, `muse plugins install ./`. The manifest explicitly lists the same 22 skills; it does not request any hooks. |
 | Pi | `package.json` | For project scope, `pi install -l git:github.com/forsakenhug/finishbench`; from a clone, use an explicit local path instead. |
 | OpenCode | shared Agent Skills directory | Use the `opencode` portable installer ID above. No custom JavaScript is necessary. |
 | Hermes Agent | local Agent Skills | If you want to use only one skill, copy its directory into the [documented user-local skills location](https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/software-development/software-development-hermes-agent-skill-authoring), then open a new session. No native Hermes plugin is shipped. |

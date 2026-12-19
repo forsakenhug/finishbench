@@ -16,3 +16,7 @@ A task has a **contract** (what to change and preserve), a **station** (the actu
 Route only to skills that would change the next action: `forklight` or `scope-tether` for intent; `authority-key` for permissions; `station-id` for workspace; `work-weave` for independent changes; `signal-bench` for a behavioral test; Fault Compass to trace a regression; `seamkeeper` for UI; `threadlift` after interruption; `patch-window` before review; `claimcheck` and `release-fence` for delivery. `method-trial` evaluates the workflow itself. Skill Lens diagnoses installation and activation; Branch Harbor closes out a branch without altering shared state by default.
 
 The optional offline CLI records the contract and validates receipt consistency. Use `python -m finishbench --help` from the repository; no hooks are needed. If it isn't available, keep the compact contract and receipt in the current task record instead. Do not invent permissions or proof either way.
+
+## Choose the next owner, not the whole catalog
+
+Use Plan Slice to design bounded work; Run Rail for inline execution of an existing plan; Review Relay only for authorized delegated implementation and independent review. Worktree Dock isolates a conflicting checkout. Patch Window makes the review request; Review Reply handles findings already received. Skill Forge authors the skill; Method Trial measures whether it works. A standalone question or a narrow reversible fix does not inherit every workflow. Avoid bootstrapping the workflow again on each turn or inside a task already dispatched.

@@ -1,6 +1,7 @@
 from pathlib import Path
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -69,6 +70,28 @@ class PortabilityTests(unittest.TestCase):
             result = self.doctor(root, "skill-lens")
             self.assertEqual(result.returncode, 1)
             self.assertIn("skill-lens: invalid", result.stdout)
+
+    def test_reference_workflows_have_unique_skill_and_paired_trials(self):
+        expected = {
+            "brainstorming", "diagnosing-superpowers", "dispatching-parallel-agents",
+            "executing-plans", "finishing-a-development-branch", "receiving-code-review",
+            "requesting-code-review", "subagent-driven-development", "systematic-debugging",
+            "test-driven-development", "using-git-worktrees", "using-superpowers",
+            "verification-before-completion", "writing-plans", "writing-skills",
+        }
+        guide = (ROOT / "docs" / "SKILL-EVOLUTION.md").read_text(encoding="utf-8")
+        rows = re.findall(
+            r"^\| `([\w-]+)` \| \[[^\]]+\]\(\.\./skills/([\w-]+)/SKILL\.md\) "
+            r"\| ([^|]+) \| ([^|]+) \|$", guide, re.MULTILINE,
+        )
+        self.assertEqual(len(rows), len(expected))
+        self.assertEqual({source for source, *_ in rows}, expected)
+        self.assertEqual(len({slug for _, slug, *_ in rows}), len(rows))
+        for _, slug, positive, negative in rows:
+            self.assertTrue((CATALOG / slug / "SKILL.md").is_file(), slug)
+            self.assertTrue(positive.strip())
+            self.assertTrue(negative.strip())
+            self.assertNotEqual(positive.strip(), negative.strip())
 
     def test_packaging_reads_one_catalog_without_automatic_actions(self):
         versions = set()

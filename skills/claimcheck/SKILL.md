@@ -23,3 +23,7 @@ Separate synthetic checks from actual runs of the requested path. Record how the
 If the boundary is unavailable, narrow the claim. Don't publish, contact a third party, or change a live system just to obtain evidence. Report the result, its basis, and the one gap that matters.
 
 Reference: [Superpowers #2286](https://github.com/obra/superpowers/issues/2286).
+
+## After a delayed result
+
+An earlier green run cannot cover a later edit just because the command is the same. If two matching runs disagree, name which condition changed, or keep the claim unresolved; do not choose the attractive result. Treat skipped tests, timeouts, and checks in another runtime as separate states. Report the strongest supported verb and the next missing observation rather than re-running every unrelated check.

@@ -5,17 +5,19 @@ This map compares the workflows and installation surfaces in the supplied Superp
 | User job | Finishbench route | Difference |
 | --- | --- | --- |
 | Explore intent and agree what to build | Forklight + Scope Tether | Ask only about choices that would change the outcome. Keep the user's established decisions. |
-| Write an actionable plan | Finishbench bounded route + Work Weave | Each slice names its paths, dependencies, observable check and stop condition. A reversible one-line fix does not need a separate plan. |
-| Isolate parallel work | Station ID + Work Weave | Use a separate worktree only when useful and authorized; establish exact location and baseline first. |
-| Execute a plan inline or with agents | Work Weave + Threadlift | Independent lanes only, single owner per file, integration owner, and evidence preserved across handoff. Inline is the default. |
+| Write an actionable plan | Finishbench bounded route + Plan Slice | Each slice names its paths, dependencies, observable check and stop condition. A reversible one-line fix does not need a separate plan. |
+| Isolate parallel work | Station ID + Worktree Dock | Use a separate worktree only when useful and authorized; establish exact location and baseline first. |
+| Execute a plan inline or with agents | Run Rail + Review Relay + Threadlift | Independent lanes only, single owner per file, integration owner, and evidence preserved across handoff. Inline is the default. |
 | Develop from a failing check | Signal Bench | Verify the intended failure, fix it, and verify the control. Never delete user edits to enforce a method. |
 | Debug a regression | Fault Compass | Trace where behavior first goes wrong; don't confuse an absent log with an absent event. |
-| Request and act on review | Patch Window | Compare against the contract and full diff; verify the review finding before applying it; recheck the new revision. |
+| Request and act on review | Patch Window + Review Reply | Compare against the contract and full diff; verify the review finding before applying it; recheck the new revision. |
 | Finish a branch | Branch Harbor | Keep, propose, merge and remove are separate operations. No automatic cleanup. |
 | Verify and deliver | Claimcheck + Release Fence | Distinguish observed, simulated, stale, published and deployed. |
 | Diagnose an agent session or install | Skill Lens + local doctor | Distinguish files, host discovery and behavior. No automatic transcript collection, telemetry or reporting. |
-| Author or improve a skill | Method Trial + contribution checklist | Compare intended trigger, near miss and conflicting instruction; document runtime checks separately from file checks. |
+| Author or improve a skill | Skill Forge + Method Trial | Compare intended trigger, near miss and conflicting instruction; document runtime checks separately from file checks. |
 | Start the skills workflow | Finishbench entry skill + explicit launch prompt | Portable instructions. No forced startup hook, external logo, or telemetry. |
+
+The [commit study and 15 paired trials](SKILL-EVOLUTION.md) map each requested workflow to its current standalone skill.
 
 ## Integration boundaries
 

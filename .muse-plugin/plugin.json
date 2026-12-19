@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "finishbench",
   "displayName": "Finishbench",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Evidence-first software delivery skills.",
   "compat": {
     "source": "native",
@@ -43,8 +43,24 @@
         "path": "skills/patch-window/SKILL.md"
       },
       {
+        "id": "plan-slice",
+        "path": "skills/plan-slice/SKILL.md"
+      },
+      {
         "id": "release-fence",
         "path": "skills/release-fence/SKILL.md"
+      },
+      {
+        "id": "review-relay",
+        "path": "skills/review-relay/SKILL.md"
+      },
+      {
+        "id": "review-reply",
+        "path": "skills/review-reply/SKILL.md"
+      },
+      {
+        "id": "run-rail",
+        "path": "skills/run-rail/SKILL.md"
       },
       {
         "id": "scope-tether",
@@ -57,6 +73,10 @@
       {
         "id": "signal-bench",
         "path": "skills/signal-bench/SKILL.md"
+      },
+      {
+        "id": "skill-forge",
+        "path": "skills/skill-forge/SKILL.md"
       },
       {
         "id": "skill-lens",
@@ -73,6 +93,10 @@
       {
         "id": "work-weave",
         "path": "skills/work-weave/SKILL.md"
+      },
+      {
+        "id": "worktree-dock",
+        "path": "skills/worktree-dock/SKILL.md"
       }
     ],
     "commands": [],

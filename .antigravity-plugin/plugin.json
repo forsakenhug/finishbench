@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "finishbench",
   "displayName": "Finishbench",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Evidence-first engineering skills that keep small fixes small and verify the artifact being delivered.",
   "author": {
     "name": "forsakenhug"

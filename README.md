@@ -66,8 +66,11 @@ For a new agent or session, `python -m finishbench --ledger example.json handoff
 | Start | [Finishbench](skills/finishbench/SKILL.md) | Direct, bounded, or gated work? |
 | Clarify | [Forklight](skills/forklight/SKILL.md) | Which unresolved choice actually blocks progress? |
 | Re-scope | [Scope Tether](skills/scope-tether/SKILL.md) | What changed, and what remains promised? |
+| Plan | [Plan Slice](skills/plan-slice/SKILL.md) | What is the smallest verifiable step with a real dependency? |
+| Run | [Run Rail](skills/run-rail/SKILL.md) | What is the first unfinished step, and what proves it? |
 | Authorize | [Authority Key](skills/authority-key/SKILL.md) | Which operation and destination were approved? |
 | Locate | [Station ID](skills/station-id/SKILL.md) | Which checkout or process am I really touching? |
+| Isolate | [Worktree Dock](skills/worktree-dock/SKILL.md) | How can I work without touching the user's other changes? |
 | Coordinate | [Work Weave](skills/work-weave/SKILL.md) | Which lanes can safely run in parallel? |
 | Reproduce | [Signal Bench](skills/signal-bench/SKILL.md) | Did the test fail for the intended reason? |
 | Diagnose software | [Fault Compass](skills/fault-compass/SKILL.md) | Where does correct behavior first turn wrong? |
@@ -76,10 +79,13 @@ For a new agent or session, `python -m finishbench --ledger example.json handoff
 | Review | [Patch Window](skills/patch-window/SKILL.md) | Does the complete diff satisfy the contract? |
 | Diagnose skills | [Skill Lens](skills/skill-lens/SKILL.md) | Did files, client discovery, or behavior fail? |
 | Finish branch | [Branch Harbor](skills/branch-harbor/SKILL.md) | What is safe to keep, propose, hand off or merge? |
+| Review feedback | [Review Reply](skills/review-reply/SKILL.md) | Which finding is true, stale, or outside scope? |
+| Delegate and review | [Review Relay](skills/review-relay/SKILL.md) | Can a worker and reviewer get to verified evidence without loops? |
 | Verify | [Claimcheck](skills/claimcheck/SKILL.md) | Does this receipt support this exact claim? |
 | Release | [Release Fence](skills/release-fence/SKILL.md) | Which delivery boundary has really been reached? |
+| Author skills | [Skill Forge](skills/skill-forge/SKILL.md) | Which behavior now works, and when should this skill stay silent? |
 | Evaluate | [Method Trial](skills/method-trial/SKILL.md) | Did the workflow improve the outcome at an acceptable cost? |
 
 To use a skill in Codex, copy its directory into your personal Codex skills directory (`$CODEX_HOME/skills` or `~/.codex/skills` when unset), then open a fresh session and invoke it by name. Start with `$finishbench`. The others work independently and don't install hooks or run commands on load.
 
-See the [workflow coverage map](docs/SUPERPOWERS-COVERAGE.md) and [contribution guide](CONTRIBUTING.md). See [research](RESEARCH.md) for the public reports behind the design, and [evaluation](EVALUATION.md) for tested behavior and limits. Finishbench is independently written and does not claim to be faster or more reliable than another framework without a matched, measured comparison.
+See the [commit study and 15 paired workflow trials](docs/SKILL-EVOLUTION.md). See the [workflow coverage map](docs/SUPERPOWERS-COVERAGE.md) and [contribution guide](CONTRIBUTING.md). See [research](RESEARCH.md) for the public reports behind the design, and [evaluation](EVALUATION.md) for tested behavior and limits. Finishbench is independently written and does not claim to be faster or more reliable than another framework without a matched, measured comparison.

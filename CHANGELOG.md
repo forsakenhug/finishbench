@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0
+
+- Add six standalone workflows: Plan Slice, Run Rail, Review Reply, Review Relay, Worktree Dock, and Skill Forge.
+- Strengthen the nine existing workflows that cover the rest of the requested reference set; keep the same single 22-skill catalog.
+- Document what we learned from upstream commit changes and add 15 paired, reproducible manual trials. Tests check workflow coverage and packaging, not model behavior or comparative superiority.
+
+Verified locally: 37 tests passed and one symbolic-link case was skipped by Windows; the demo passed. The installer matched all 22 files in two physical roots for five agent IDs. Codex discovered all six additions without making a model call.
+
 ## 0.4.0
 
 - Package the shared skill catalog for Cursor, Devin CLI, Kimi Code, Muse and Pi. Document the manual Hermes route separately.
