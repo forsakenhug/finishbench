@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- Package the shared skill catalog for Cursor, Devin CLI, Kimi Code, Muse and Pi. Document the manual Hermes route separately.
+- Add a portable read-only handoff export across clients, excluding trace and approval references.
+- Add optional project activation, practical first-session examples, and a five-case activation test procedure with a negative control.
+- Run the test suite and disposable demo in CI on Windows, Linux and macOS, against Python 3.10 and 3.14. No model credentials or live model calls in CI.
+
 ## 0.3.0
 
 - Add a read-only install doctor, plus Skill Lens to separate installed files, host discovery and actual invocation.

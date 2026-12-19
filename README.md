@@ -28,7 +28,7 @@ This installs only the skill instructions for the current project, not the Pytho
 
 Finishbench doesn't require every request to pass through the same pipeline. A typo can stay a two-minute fix. A release or production change gets an explicit boundary.
 
-## Three things to pin
+See [first-session examples and activation checks](docs/QUICKSTART-WORKFLOWS.md) for small fixes, multi-step changes, releases and resumed work.\n\n## Three things to pin
 
 1. **Contract:** What outcome is in scope, what would count as success, and when must work stop?
 2. **Station:** Which checkout or runtime owns that outcome? Is the thing being tested really the artifact being delivered?
@@ -56,6 +56,8 @@ python -m finishbench --ledger example.json resume
 ```
 
 The example's `actual` label means the named path was exercised for the declared scope. It is not a label for all production behavior. A synthetic parser check is useful but can't prove that the browser action took place. A successful receipt also can't establish that a distinct production rollout happened. The ledger is not made for secrets; store short references and keep working ledgers out of commits and public releases.
+
+For a new agent or session, `python -m finishbench --ledger example.json handoff` prints a portable, read-only brief. It omits trace and approval references but may contain private wording from the contract and decisions; review it before sharing. It carries no authority.
 
 ## Skills catalog
 

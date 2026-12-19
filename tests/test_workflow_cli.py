@@ -69,6 +69,25 @@ class WorkflowCLI(unittest.TestCase):
         self.record("calibrated", "--signal", "callback", "--control", "control", outcome="absent")
         self.verify("calibrated", outcome="absent")
 
+    def test_handoff_is_read_only_and_omits_trace_and_approval_reference(self):
+        self.start("gated")
+        self.cli("approve", "--target", "Disposable QA", "--reference", "private-approval-reference")
+        self.cli("decision", "--id", "keep", "--text", "Keep current behavior")
+        for i in range(6):
+            self.record(f"record-{i}", origin="synthetic", trace=f"private-trace-{i}")
+        before = self.ledger.read_bytes()
+        result = self.cli("handoff")
+        handoff = json.loads(result.stdout)
+        self.assertEqual(handoff["format"], "finishbench-handoff-1")
+        self.assertEqual(handoff["contract"]["stop"], "Do not run or deploy an application")
+        self.assertEqual(handoff["decisions"][0]["id"], "keep")
+        self.assertEqual([e["id"] for e in handoff["observations"]], [f"record-{i}" for i in range(1, 6)])
+        self.assertEqual(handoff["observations"][-1]["origin"], "synthetic")
+        self.assertIn("not verified evidence or permission", handoff["warning"])
+        self.assertNotIn("private-trace", result.stdout)
+        self.assertNotIn("private-approval-reference", result.stdout)
+        self.assertEqual(self.ledger.read_bytes(), before)
+
     def test_recorded_scope_and_decision_survive_separate_invocations(self):
         self.start("bounded")
         self.cli("decision", "--id", "expiry", "--text", "Links do expire")

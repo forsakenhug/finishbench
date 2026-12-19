@@ -1,5 +1,6 @@
 """Finishbench CLI: run demo, or use --ledger PATH COMMAND for real work."""
 import argparse
+import json
 import os
 import sys
 from pathlib import Path
@@ -31,6 +32,7 @@ def parser():
                        help="direct for a small change, bounded for a tracked decision, gated for explicit approval")
     commands.add_parser("status", help="describe the contract and recorded evidence; does not re-run anything")
     commands.add_parser("resume", help="recover recent decisions, evidence IDs, and the next step")
+    commands.add_parser("handoff", help="export a compact read-only continuation brief")
     decision = commands.add_parser("decision", help="append an immutable decision, optionally replying to an earlier one")
     decision.add_argument("--id", required=True)
     decision.add_argument("--text", required=True, help="decision and reason")
@@ -92,6 +94,20 @@ def dispatch(a):
     path = L.checked_path(a.ledger)
     if a.cmd in ("status", "resume"):
         summary(L.read(path), a.cmd == "resume")
+        return
+    if a.cmd == "handoff":
+        data = L.read(path)
+        print(json.dumps({
+            "format": "finishbench-handoff-1",
+            "warning": "Self-reported history, not verified evidence or permission. Review before sharing.",
+            "contract": data["contract"],
+            "decisions": data["decisions"][-3:],
+            "observations": [
+                {k: e[k] for k in ("id", "run", "revision", "entrypoint", "origin", "outcome")}
+                for e in data["evidence"][-5:]
+            ],
+            "next": "Confirm current workspace and revision; verify the intended receipt locally before relying on it.",
+        }, ensure_ascii=True, indent=2))
         return
     if a.cmd == "verify":
         data = L.read(path)

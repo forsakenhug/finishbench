@@ -39,6 +39,20 @@ From a clone, `agy plugin validate .` checks the Antigravity package when that C
 
 Gemini CLI can use the repository as a [skills-only extension](https://geminicli.com/docs/extensions/reference/): `gemini extensions install https://github.com/forsakenhug/finishbench`. Restart the client and check `/skills list`. Use the client's documented update and uninstall tools for native packages, and avoid installing the same skill twice in the same project. These two native paths are declared and covered by repository package tests; live activation in either client has not been verified.
 
+### More skill-only packages
+
+| Client | Package path | Try it |
+| --- | --- | --- |
+| Cursor | `.cursor-plugin/plugin.json` | Use the tested portable route above first. The native manifest is provided, not published in the Cursor marketplace. |
+| Devin CLI | `.devin-plugin/plugin.json` | `devin plugins install forsakenhug/finishbench`. |
+| Kimi Code | `.kimi-plugin/plugin.json` | Use Kimi's direct repository install if supported by your installed version; otherwise use the portable installer. |
+| Muse | `.muse-plugin/plugin.json` | From a clone, `muse plugins install ./`. The manifest explicitly lists the same 16 skills; it does not request any hooks. |
+| Pi | `package.json` | For project scope, `pi install -l git:github.com/forsakenhug/finishbench`; from a clone, use an explicit local path instead. |
+| OpenCode | shared Agent Skills directory | Use the `opencode` portable installer ID above. No custom JavaScript is necessary. |
+| Hermes Agent | local Agent Skills | If you want to use only one skill, copy its directory into the [documented user-local skills location](https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/software-development/software-development-hermes-agent-skill-authoring), then open a new session. No native Hermes plugin is shipped. |
+
+The new manifests use the conventions demonstrated by the [pinned reference packages](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) and [Pi package documentation](https://docs.pi.dev/latest/packages). Static tests verify catalog references and the absence of executable integration components. A manifest existing is not a marketplace listing or a live activation result.
+
 ### Diagnose, then reinstall only if needed
 
 Run from a Finishbench clone, with a path to the exact installed skill directory:

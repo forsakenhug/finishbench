@@ -73,7 +73,9 @@ class PortabilityTests(unittest.TestCase):
     def test_packaging_reads_one_catalog_without_automatic_actions(self):
         versions = set()
         for relative in ("plugin.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json",
-                         ".antigravity-plugin/plugin.json", "gemini-extension.json"):
+                         ".antigravity-plugin/plugin.json", "gemini-extension.json",
+                         ".cursor-plugin/plugin.json", ".devin-plugin/plugin.json",
+                         ".kimi-plugin/plugin.json", ".muse-plugin/plugin.json", "package.json"):
             with self.subTest(relative=relative):
                 meta = json.loads((ROOT / relative).read_text(encoding="utf-8"))
                 self.assertEqual(meta["name"], "finishbench")
@@ -82,5 +84,14 @@ class PortabilityTests(unittest.TestCase):
                 if "skills" in meta:
                     self.assertEqual((ROOT / meta["skills"]).resolve(), CATALOG)
         self.assertEqual(len(versions), 1, "Plugin package versions drifted")
+        pi = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+        self.assertTrue(pi["private"])
+        self.assertEqual(pi["pi"], {"skills": ["./skills"]})
+        self.assertFalse(pi.keys() & {"scripts", "dependencies", "devDependencies"})
+        muse = json.loads((ROOT / ".muse-plugin/plugin.json").read_text(encoding="utf-8"))
+        expected = [{"id": p.parent.name, "path": p.relative_to(ROOT).as_posix()}
+                    for p in sorted(CATALOG.glob("*/SKILL.md"))]
+        self.assertEqual(muse["capabilities"], {"skills": expected, "commands": [],
+                                                "hooks": [], "mcpServers": [], "reminders": []})
         for path in CATALOG.glob("*/SKILL.md"):
             self.assertTrue(path.read_text(encoding="utf-8").startswith("---\nname: " + path.parent.name + "\n"))

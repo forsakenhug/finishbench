@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "name": "finishbench",
+  "displayName": "Finishbench",
+  "version": "0.4.0",
+  "description": "Evidence-first software delivery skills.",
+  "compat": {
+    "source": "native",
+    "manifestDir": ".muse-plugin"
+  },
+  "capabilities": {
+    "skills": [
+      {
+        "id": "authority-key",
+        "path": "skills/authority-key/SKILL.md"
+      },
+      {
+        "id": "branch-harbor",
+        "path": "skills/branch-harbor/SKILL.md"
+      },
+      {
+        "id": "claimcheck",
+        "path": "skills/claimcheck/SKILL.md"
+      },
+      {
+        "id": "fault-compass",
+        "path": "skills/fault-compass/SKILL.md"
+      },
+      {
+        "id": "finishbench",
+        "path": "skills/finishbench/SKILL.md"
+      },
+      {
+        "id": "forklight",
+        "path": "skills/forklight/SKILL.md"
+      },
+      {
+        "id": "method-trial",
+        "path": "skills/method-trial/SKILL.md"
+      },
+      {
+        "id": "patch-window",
+        "path": "skills/patch-window/SKILL.md"
+      },
+      {
+        "id": "release-fence",
+        "path": "skills/release-fence/SKILL.md"
+      },
+      {
+        "id": "scope-tether",
+        "path": "skills/scope-tether/SKILL.md"
+      },
+      {
+        "id": "seamkeeper",
+        "path": "skills/seamkeeper/SKILL.md"
+      },
+      {
+        "id": "signal-bench",
+        "path": "skills/signal-bench/SKILL.md"
+      },
+      {
+        "id": "skill-lens",
+        "path": "skills/skill-lens/SKILL.md"
+      },
+      {
+        "id": "station-id",
+        "path": "skills/station-id/SKILL.md"
+      },
+      {
+        "id": "threadlift",
+        "path": "skills/threadlift/SKILL.md"
+      },
+      {
+        "id": "work-weave",
+        "path": "skills/work-weave/SKILL.md"
+      }
+    ],
+    "commands": [],
+    "hooks": [],
+    "mcpServers": [],
+    "reminders": []
+  }
+}

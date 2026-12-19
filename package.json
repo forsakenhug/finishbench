@@ -1,0 +1,14 @@
+{
+  "name": "finishbench",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Evidence-first software delivery skills.",
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "skills": [
+      "./skills"
+    ]
+  }
+}

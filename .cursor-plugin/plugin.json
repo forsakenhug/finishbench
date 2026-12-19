@@ -1,0 +1,11 @@
+{
+  "name": "finishbench",
+  "displayName": "Finishbench",
+  "version": "0.4.0",
+  "description": "Evidence-first software delivery skills.",
+  "author": {
+    "name": "forsakenhug"
+  },
+  "homepage": "https://github.com/forsakenhug/finishbench",
+  "skills": "./skills/"
+}
