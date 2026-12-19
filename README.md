@@ -34,7 +34,7 @@ See [first-session examples and activation checks](docs/QUICKSTART-WORKFLOWS.md)
 2. **Station:** Which checkout or runtime owns that outcome? Is the thing being tested really the artifact being delivered?
 3. **Receipt:** What was observed, through which entrypoint, on which revision, and in which run?
 
-The skills guide decisions. The optional Python CLI records one scoped outcome per ledger and checks the consistency of its evidence. It does **not** run shell commands, grant permission, confirm that a person approved an action, or prove that an observation really happened. Run your actual check first; record its real output or trace, not an `echo` that says it passed. The CLI cannot protect edits made outside it.
+The skills guide decisions. The optional Python ledger CLI records one scoped outcome per ledger and checks the consistency of its evidence. It does **not** run shell commands, grant permission, confirm that a person approved an action, or prove that an observation really happened. Run your actual check first; record its real output or trace, not an `echo` that says it passed. The ledger cannot protect edits made outside it. Separately, the opt-in [local test receipt tool](docs/LOCAL-TEST-RECEIPTS.md) runs one command you explicitly supply and checks its actual exit status, worktree, subproject and commit.
 
 ## A small local run
 

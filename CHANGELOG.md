@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add an opt-in local test receipt that binds a directly invoked process and exit code to a specific clean worktree, subproject and commit. Verification does not run the stored command.
+- Index seven public issues and all 29 comments reviewed, including related work and reports already addressed.
+
 ## 0.5.0
 
 - Add six standalone workflows: Plan Slice, Run Rail, Review Reply, Review Relay, Worktree Dock, and Skill Forge.
